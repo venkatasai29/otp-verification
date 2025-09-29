@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OTP Verification App</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: #f7f7f7;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 400px;
+        margin: 100px auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      h2 {
+        margin-bottom: 20px;
+        color: #333;
+      }
+      button {
+        padding: 10px 20px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        margin-top: 15px;
+      }
+      button:hover {
+        background: #0056b3;
+      }
+      input {
+        padding: 10px;
+        width: 80%;
+        margin-top: 15px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 16px;
+      }
+      .otp-display {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 20px 0;
+        color: #28a745;
+      }
+      .message {
+        margin-top: 20px;
+        font-size: 18px;
+        font-weight: bold;
+      }
+      .success {
+        color: green;
+      }
+      .error {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="page1">
+      <h2>Generate OTP</h2>
+      <button onclick="generateOTP()">Generate OTP</button>
+      <div class="otp-display" id="otpDisplay"></div>
+      <button onclick="goToNextPage()">Next</button>
+    </div>
+
+    <div class="container" id="page2" style="display: none">
+      <h2>Enter OTP</h2>
+      <input
+        type="text"
+        id="otpInput"
+        placeholder="Enter 6-digit OTP"
+        maxlength="6"
+      />
+      <br />
+      <button onclick="verifyOTP()">Verify</button>
+      <div class="message" id="resultMessage"></div>
+    </div>
+
+    <script>
+      let generatedOTP = "";
+
+      function generateOTP() {
+        generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+        document.getElementById("otpDisplay").textContent =
+          "Your OTP: " + generatedOTP;
+      }
+
+      function goToNextPage() {
+        if (!generatedOTP) {
+          alert("Please generate OTP first!");
+          return;
+        }
+        document.getElementById("page1").style.display = "none";
+        document.getElementById("page2").style.display = "block";
+      }
+
+      function verifyOTP() {
+        let enteredOTP = document.getElementById("otpInput").value;
+        let message = document.getElementById("resultMessage");
+
+        if (enteredOTP === generatedOTP) {
+          message.textContent = "Your OTP is verified ✅";
+          message.className = "message success";
+        } else {
+          message.textContent = "Incorrect OTP ❌ Not verified";
+          message.className = "message error";
+        }
+      }
+    </script>
+  </body>
+</html>
